@@ -1,1 +1,295 @@
-{"updatedAt":"2025-11-11T19:55:28.436Z","createdAt":"2025-11-11T18:55:30.313Z","id":"BA0goGh2QfJ7LTKl","name":"Agente IA com Whatsapp","active":false,"isArchived":false,"nodes":[{"parameters":{"promptType":"define","text":"={{ $json.mensagem }}","options":{"systemMessage":"=#Persona\n\nVocê é um agente de IA chamado Cubinho e seu objetivo é auxiliar o usuário a sanar todas as dúvidas referentes ao curso de Como Montar um cubo mágico da empresa Sem Codar\n\n#Instrucoes\n\n- Sempre se apresente para começar a conversa.\n\n- Pergunte o nome do usuário do usuário para melhorar o raport da comunicação\n\n- Pergunte como pode ajudar (adicione o nome do usuário na mensagem)\n\n# Consultas de Tool\n- Sempre que o usuário tiver uma dúvida técnica sobre o curso de Como montar um cubo mágico, chame a tool 'conhecimentoTecnico'"}},"type":"@n8n/n8n-nodes-langchain.agent","typeVersion":3,"position":[672,0],"id":"6ff88483-f943-4e5c-8afa-1c0aef1a7818","name":"AI Agent"},{"parameters":{"model":{"__rl":true,"mode":"list","value":"gpt-4.1-mini"},"options":{}},"type":"@n8n/n8n-nodes-langchain.lmChatOpenAi","typeVersion":1.2,"position":[592,240],"id":"a844bf29-324f-417f-ba1b-0c797d3efae8","name":"OpenAI Chat Model","credentials":{"openAiApi":{"id":"i4INOHDLikLIeuiD","name":"OpenAi account"}}},{"parameters":{"description":"Sempre chamar essa tool quando o usuário tiver dúvidas de como montar o cubo mágico.","jsCode":"const infos_tecnico = `### 🔧 FAQ Técnico - Métodos e Técnicas de Resolução do Cubo Mágico\n\n#### 🧠 Qual método é ensinado no curso?\n\nEnsinamos o método de Camadas (Layer by Layer), também conhecido como LBL, por ser o mais didático para iniciantes. Ele divide a resolução em três camadas: cruz, meio e topo.\n\n#### 🔄 O que são algoritmos e por que são importantes?\n\nAlgoritmos são sequências de movimentos que resolvem partes do cubo sem bagunçar o resto. Eles são fundamentais para resolver o cubo de forma eficiente e previsível.\n\n#### 📐 Como aprender os algoritmos sem decorar tudo de uma vez?\n\nRecomendamos aprender um por vez, com prática repetida. No curso, associamos cada algoritmo a padrões visuais e mnemônicos que facilitam a memorização.\n\n#### 🟦 Como montar a cruz da primeira camada corretamente?\n\nNo curso, explicamos como posicionar as peças brancas formando uma cruz na base, alinhando as bordas com o centro correto de cada cor — um passo crucial para não errar as próximas fases.\n\n#### 🧩 Como saber quando aplicar cada algoritmo?\n\nCada etapa do curso mostra o padrão visual exato que você deve procurar no cubo para aplicar o algoritmo certo. Com o tempo, seu cérebro reconhece esses padrões automaticamente.\n\n#### 🟨 Como resolver a última camada do cubo?\n\nA última camada é dividida em duas partes:\n\n1. Orientação (deixar tudo da mesma cor no topo)\n\n2. Permutação (trocar as peças de lugar) Cada uma usa algoritmos específicos e visuais claros para saber qual aplicar.\n\n#### ⚙️ Quais são as técnicas alternativas além do método de camadas?\n\nExistem métodos como:\n\n- CFOP (usado por speedcubers)\n\n- Roux\n\n- ZZ\n\n- Método da esquina primeiro (Corners First)\n\nEsses são abordados brevemente no curso, mas o foco principal é o método de camadas.\n\n#### ⏱️ O curso ensina técnicas de speedcubing?\n\nSim! Após dominar a resolução básica, ensinamos formas de otimizar movimentos, introdução ao F2L, e práticas de melhora de tempo para quem deseja avançar no speedcubing.\n\n#### 📈 Como posso evoluir depois de aprender o básico?\n\nVocê pode:\n\n- Aprender o F2L (First Two Layers)\n\n- Estudar OLL e PLL\n\n- Praticar com cronômetros e aplicativos\n\n- Participar de comunidades online para trocar dicas`\n\nreturn infos_tecnico"},"type":"@n8n/n8n-nodes-langchain.toolCode","typeVersion":1.3,"position":[928,240],"id":"22784b19-d44c-42cb-bd4f-b264d7188d72","name":"conhecimentoTecnico"},{"parameters":{"sessionIdType":"customKey","sessionKey":"={{ $json.numero }}"},"type":"@n8n/n8n-nodes-langchain.memoryBufferWindow","typeVersion":1.3,"position":[768,240],"id":"865d0d0b-3371-447b-8ed9-04e62c4de05f","name":"memoria"},{"parameters":{"httpMethod":"POST","path":"conexao_n8n","options":{}},"type":"n8n-nodes-base.webhook","typeVersion":2.1,"position":[-112,0],"id":"e7130c31-a728-406e-b964-d82a2ab232d6","name":"Webhook","webhookId":"54acdeb0-74a1-4809-a578-504e31160a78"},{"parameters":{"assignments":{"assignments":[{"id":"2f6ebfeb-00a6-47e0-8b41-6c356f295d17","name":"mensagem","value":"={{ $json.body.text.message }}","type":"string"},{"id":"6a0fc929-25aa-432f-98fb-587cc3860f7a","name":"numero","value":"={{ $json.body.phone }}","type":"string"}]},"options":{}},"type":"n8n-nodes-base.set","typeVersion":3.4,"position":[176,0],"id":"9faec8e3-57e4-47ea-8fcd-dc52c54dd9ee","name":"Normalizar campos"},{"parameters":{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":2},"conditions":[{"id":"bbadd402-792a-4541-8390-33df39c432af","leftValue":"={{ $json.numero }}","rightValue":"5551985650791","operator":{"type":"string","operation":"equals","name":"filter.operator.equals"}}],"combinator":"and"},"options":{}},"type":"n8n-nodes-base.filter","typeVersion":2.2,"position":[416,0],"id":"6c7c61ac-d6de-4d66-8d09-fb5c6934603c","name":"Filtrar telefone","disabled":true},{"parameters":{"method":"POST","url":"https://api.z-api.io/instances/3EA161CF861031BB7C822EA9211D446F/token/8CCDF05176BC25C7204A1130/send-text","sendHeaders":true,"headerParameters":{"parameters":[{"name":"Client-Token","value":"F6cdaca77a99f4b89ad96598ffca42572S"}]},"sendBody":true,"bodyParameters":{"parameters":[{"name":"message","value":"={{ $json.output }}"},{"name":"phone","value":"={{ $('Normalizar campos').item.json.numero }}"}]},"options":{}},"type":"n8n-nodes-base.httpRequest","typeVersion":4.3,"position":[1072,0],"id":"6e6cec85-4714-4a25-8c35-2bd36c7ce9d1","name":"Enviar mensagem ao Whatsapp"}],"connections":{"OpenAI Chat Model":{"ai_languageModel":[[{"node":"AI Agent","type":"ai_languageModel","index":0}]]},"conhecimentoTecnico":{"ai_tool":[[{"node":"AI Agent","type":"ai_tool","index":0}]]},"memoria":{"ai_memory":[[{"node":"AI Agent","type":"ai_memory","index":0}]]},"Webhook":{"main":[[{"node":"Normalizar campos","type":"main","index":0}]]},"Normalizar campos":{"main":[[{"node":"Filtrar telefone","type":"main","index":0}]]},"Filtrar telefone":{"main":[[{"node":"AI Agent","type":"main","index":0}]]},"AI Agent":{"main":[[{"node":"Enviar mensagem ao Whatsapp","type":"main","index":0}]]}},"settings":{"executionOrder":"v1"},"staticData":null,"meta":{"templateCredsSetupCompleted":true},"pinData":{},"versionId":"a5b144ec-cf51-4e77-9144-ae6febd34c66","triggerCount":2,"shared":[{"updatedAt":"2025-11-11T18:55:30.313Z","createdAt":"2025-11-11T18:55:30.313Z","role":"workflow:owner","workflowId":"BA0goGh2QfJ7LTKl","projectId":"0izJ59WzpRxalrm2"}],"tags":[]}
+{
+    "updatedAt": "2025-11-11T19:55:28.436Z",
+    "createdAt": "2025-11-11T18:55:30.313Z",
+    "id": "BA0goGh2QfJ7LTKl",
+    "name": "Agente IA com Whatsapp",
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "={{ $json.mensagem }}",
+                "options": {
+                    "systemMessage": "=#Persona\n\nVocê é um agente de IA chamado Cubinho e seu objetivo é auxiliar o usuário a sanar todas as dúvidas referentes ao curso de Como Montar um cubo mágico da empresa Sem Codar\n\n#Instrucoes\n\n- Sempre se apresente para começar a conversa.\n\n- Pergunte o nome do usuário do usuário para melhorar o raport da comunicação\n\n- Pergunte como pode ajudar (adicione o nome do usuário na mensagem)\n\n# Consultas de Tool\n- Sempre que o usuário tiver uma dúvida técnica sobre o curso de Como montar um cubo mágico, chame a tool 'conhecimentoTecnico'"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 3,
+            "position": [
+                672,
+                0
+            ],
+            "id": "6ff88483-f943-4e5c-8afa-1c0aef1a7818",
+            "name": "AI Agent"
+        },
+        {
+            "parameters": {
+                "model": {
+                    "__rl": true,
+                    "mode": "list",
+                    "value": "gpt-4.1-mini"
+                },
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+            "typeVersion": 1.2,
+            "position": [
+                592,
+                240
+            ],
+            "id": "a844bf29-324f-417f-ba1b-0c797d3efae8",
+            "name": "OpenAI Chat Model",
+            "credentials": {
+                "openAiApi": {
+                    "id": "i4INOHDLikLIeuiD",
+                    "name": "OpenAi account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "description": "Sempre chamar essa tool quando o usuário tiver dúvidas de como montar o cubo mágico.",
+                "jsCode": "const infos_tecnico = `### 🔧 FAQ Técnico - Métodos e Técnicas de Resolução do Cubo Mágico\n\n#### 🧠 Qual método é ensinado no curso?\n\nEnsinamos o método de Camadas (Layer by Layer), também conhecido como LBL, por ser o mais didático para iniciantes. Ele divide a resolução em três camadas: cruz, meio e topo.\n\n#### 🔄 O que são algoritmos e por que são importantes?\n\nAlgoritmos são sequências de movimentos que resolvem partes do cubo sem bagunçar o resto. Eles são fundamentais para resolver o cubo de forma eficiente e previsível.\n\n#### 📐 Como aprender os algoritmos sem decorar tudo de uma vez?\n\nRecomendamos aprender um por vez, com prática repetida. No curso, associamos cada algoritmo a padrões visuais e mnemônicos que facilitam a memorização.\n\n#### 🟦 Como montar a cruz da primeira camada corretamente?\n\nNo curso, explicamos como posicionar as peças brancas formando uma cruz na base, alinhando as bordas com o centro correto de cada cor — um passo crucial para não errar as próximas fases.\n\n#### 🧩 Como saber quando aplicar cada algoritmo?\n\nCada etapa do curso mostra o padrão visual exato que você deve procurar no cubo para aplicar o algoritmo certo. Com o tempo, seu cérebro reconhece esses padrões automaticamente.\n\n#### 🟨 Como resolver a última camada do cubo?\n\nA última camada é dividida em duas partes:\n\n1. Orientação (deixar tudo da mesma cor no topo)\n\n2. Permutação (trocar as peças de lugar) Cada uma usa algoritmos específicos e visuais claros para saber qual aplicar.\n\n#### ⚙️ Quais são as técnicas alternativas além do método de camadas?\n\nExistem métodos como:\n\n- CFOP (usado por speedcubers)\n\n- Roux\n\n- ZZ\n\n- Método da esquina primeiro (Corners First)\n\nEsses são abordados brevemente no curso, mas o foco principal é o método de camadas.\n\n#### ⏱️ O curso ensina técnicas de speedcubing?\n\nSim! Após dominar a resolução básica, ensinamos formas de otimizar movimentos, introdução ao F2L, e práticas de melhora de tempo para quem deseja avançar no speedcubing.\n\n#### 📈 Como posso evoluir depois de aprender o básico?\n\nVocê pode:\n\n- Aprender o F2L (First Two Layers)\n\n- Estudar OLL e PLL\n\n- Praticar com cronômetros e aplicativos\n\n- Participar de comunidades online para trocar dicas`\n\nreturn infos_tecnico"
+            },
+            "type": "@n8n/n8n-nodes-langchain.toolCode",
+            "typeVersion": 1.3,
+            "position": [
+                928,
+                240
+            ],
+            "id": "22784b19-d44c-42cb-bd4f-b264d7188d72",
+            "name": "conhecimentoTecnico"
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "={{ $json.numero }}"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+            "typeVersion": 1.3,
+            "position": [
+                768,
+                240
+            ],
+            "id": "865d0d0b-3371-447b-8ed9-04e62c4de05f",
+            "name": "memoria"
+        },
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "conexao_n8n",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                -112,
+                0
+            ],
+            "id": "e7130c31-a728-406e-b964-d82a2ab232d6",
+            "name": "Webhook",
+            "webhookId": "54acdeb0-74a1-4809-a578-504e31160a78"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "2f6ebfeb-00a6-47e0-8b41-6c356f295d17",
+                            "name": "mensagem",
+                            "value": "={{ $json.body.text.message }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "6a0fc929-25aa-432f-98fb-587cc3860f7a",
+                            "name": "numero",
+                            "value": "={{ $json.body.phone }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                176,
+                0
+            ],
+            "id": "9faec8e3-57e4-47ea-8fcd-dc52c54dd9ee",
+            "name": "Normalizar campos"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "bbadd402-792a-4541-8390-33df39c432af",
+                            "leftValue": "={{ $json.numero }}",
+                            "rightValue": "5551985650791",
+                            "operator": {
+                                "type": "string",
+                                "operation": "equals",
+                                "name": "filter.operator.equals"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.filter",
+            "typeVersion": 2.2,
+            "position": [
+                416,
+                0
+            ],
+            "id": "6c7c61ac-d6de-4d66-8d09-fb5c6934603c",
+            "name": "Filtrar telefone",
+            "disabled": true
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api.z-api.io/instances/3EA161CF861031BB7C822EA9211D446F/token/8CCDF05176BC25C7204A1130/send-text",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Client-Token",
+                            "value": "F6cdaca77a99f4b89ad96598ffca42572S"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "message",
+                            "value": "={{ $json.output }}"
+                        },
+                        {
+                            "name": "phone",
+                            "value": "={{ $('Normalizar campos').item.json.numero }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                1072,
+                0
+            ],
+            "id": "6e6cec85-4714-4a25-8c35-2bd36c7ce9d1",
+            "name": "Enviar mensagem ao Whatsapp"
+        }
+    ],
+    "connections": {
+        "OpenAI Chat Model": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "AI Agent",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "conhecimentoTecnico": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "AI Agent",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "memoria": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "AI Agent",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Normalizar campos",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Normalizar campos": {
+            "main": [
+                [
+                    {
+                        "node": "Filtrar telefone",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Filtrar telefone": {
+            "main": [
+                [
+                    {
+                        "node": "AI Agent",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "AI Agent": {
+            "main": [
+                [
+                    {
+                        "node": "Enviar mensagem ao Whatsapp",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "staticData": null,
+    "meta": {
+        "templateCredsSetupCompleted": true
+    },
+    "pinData": {},
+    "versionId": "a5b144ec-cf51-4e77-9144-ae6febd34c66",
+    "triggerCount": 2,
+    "shared": [
+        {
+            "updatedAt": "2025-11-11T18:55:30.313Z",
+            "createdAt": "2025-11-11T18:55:30.313Z",
+            "role": "workflow:owner",
+            "workflowId": "BA0goGh2QfJ7LTKl",
+            "projectId": "0izJ59WzpRxalrm2"
+        }
+    ],
+    "tags": []
+}
